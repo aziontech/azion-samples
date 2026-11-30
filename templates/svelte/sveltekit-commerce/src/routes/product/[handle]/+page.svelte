@@ -1,16 +1,18 @@
 <script>
-  import GridTile from '$components/GridTile.svelte';
-  import DescriptionToggle from '$components/DescriptionToggle.svelte';
-  import Icons from '$components/Icons.svelte';
-  import { getCartItems } from '../../../store.js';
+  import GridTile from '#components/GridTile.svelte';
+  import DescriptionToggle from '#components/DescriptionToggle.svelte';
+  import Icons from '#components/Icons.svelte';
+  import { getCartItems } from '#store';
 
   /** @type {{data: import('./$types').PageData}} */
   let { data } = $props();
 
-  let selectedOptions = $state(data?.body?.product?.options? data.body.product.options.reduce((acc, option) => ({
-        ...acc,
-        [option.name]: option.values[0]
-      }), {}) :  {});
+  // Writable derived: resets when navigating to another product, but can still be reassigned locally.
+  let selectedOptions = $derived(
+    Object.fromEntries(
+      (data?.body?.product?.options ?? []).map((option) => [option.name, option.values[0]])
+    )
+  );
   let cartLoading = $state(false);
   let currentImageIndex = $state(0);
 

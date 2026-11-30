@@ -1,7 +1,13 @@
 import { neon } from "@neondatabase/serverless";
-import { NEONDB_SVELTEKIT_URL } from '$env/static/private'
+import { NEONDB_SVELTEKIT_URL } from '$app/env/private'
 
 const sql = neon(NEONDB_SVELTEKIT_URL);
+
+/** @typedef {{id: string, name: string, email: string, image: string, createdAt: string}} User */
+
+async function getUsers() {
+  return /** @type {User[]} */ (await sql`SELECT * FROM profiles`)
+}
 
 async function seed() {
   const createTable = await sql`
@@ -31,24 +37,25 @@ async function seed() {
   }
 }
 
+/** @type {import('./$types').PageServerLoad} */
 export async function load() {
   const startTime = Date.now()
 
   try {
-    const users = await sql`SELECT * FROM profiles`
+    const users = await getUsers()
     const duration = Date.now() - startTime
     return {
       users: users,
       duration: duration,
     }
   } catch (error) {
-    if (error?.message === `relation "profiles" does not exist`) {
+    if (error instanceof Error && error.message === `relation "profiles" does not exist`) {
       console.log(
         'Table does not exist, creating and seeding it with dummy data now...'
       )
       // Table is not created yet
       await seed()
-      const users = await sql`SELECT * FROM profiles`
+      const users = await getUsers()
       const duration = Date.now() - startTime
       return {
         users: users,

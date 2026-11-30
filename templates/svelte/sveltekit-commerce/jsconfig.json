@@ -1,0 +1,9 @@
+{
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "types": ["$app/types"]
+  },
+  "include": ["src", "vite.config.js", "prettier.config.js"]
+}

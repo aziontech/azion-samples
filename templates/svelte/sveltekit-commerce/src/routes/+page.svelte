@@ -1,6 +1,6 @@
 <script>
-  import ThreeItemGrid from '$components/ThreeItemGrid.svelte';
-  import Carousel from '$components/Carousel.svelte';
+  import ThreeItemGrid from '#components/ThreeItemGrid.svelte';
+  import Carousel from '#components/Carousel.svelte';
 
   
   /** @type {{data: import('./$types').PageData}} */
@@ -38,7 +38,7 @@
           bonbon croissant fruitcake jujubes macaroon oat cake. Soufflé bonbon caramels jelly beans.
           Tiramisu sweet roll cheesecake pie carrot cake.
         </div>
-        <button class="mt-4 font-bold text-svelteOrange hover:text-svelteDark lg:text-2xl">
+        <button class="mt-4 font-bold text-svelte-orange hover:text-svelte-dark lg:text-2xl">
           Read it here
         </button>
       </div>

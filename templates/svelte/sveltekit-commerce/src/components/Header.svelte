@@ -1,10 +1,10 @@
 <script>
-  import { page } from '$app/stores';
-  import Icons from '$components/Icons.svelte';
-  import { cartQuantity } from '../store';
-  import SearchBar from '$components/SearchBar.svelte';
+  import { page } from '$app/state';
+  import Icons from '#components/Icons.svelte';
+  import { cartQuantity } from '#store';
+  import SearchBar from '#components/SearchBar.svelte';
 
-  let currentRoute = $derived($page.url.pathname);
+  let currentRoute = $derived(page.url.pathname);
 
   let showMenu = $state(false);
 
@@ -28,7 +28,7 @@
 <nav class="flex items-center border-b border-zinc-700 p-4 lg:px-6">
   <div class="flex w-1/3 items-center">
     <div class="mr-4" class:active={currentRoute === '/'}>
-      <a href="/" data-sveltekit-prefetch class="">
+      <a href="/" class="">
         <picture>
           <source srcset="/svelte_logo.png" type="image/png" />
           <img
@@ -47,7 +47,6 @@
       {#each tabs as tab, i (tab.name)}
         <div class:active={currentRoute === tab.path}>
           <a
-            data-sveltekit-prefetch
             href={tab.path}
             class={`hover:opacity-100 px-2 py-1 text-white rounded-lg ${
               currentRoute === tab.path ? 'opacity-100' : 'opacity-75'
@@ -93,7 +92,9 @@
         <div class="flex w-full items-center justify-between">
           <button
             aria-label="Close menu"
-            onclick={closeCart}
+            onclick={() => {
+              showMenu = false;
+            }}
             class="cursor-pointer"
           >
             <Icons strokeColor="#fff" type="close" />
@@ -116,7 +117,6 @@
               }}
             >
               <a
-                data-sveltekit-prefetch
                 href={tab.path}
                 class={`hover:opacity-100 px-2 py-1 text-white font-bold text-xl rounded-lg ${
                   currentRoute === tab.path ? 'opacity-100' : 'opacity-75'

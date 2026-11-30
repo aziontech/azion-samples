@@ -1,10 +1,9 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { page } from '$app/stores';
+	import type { LayoutProps } from './$types';
 	import Header from './Header.svelte';
-	import '../app.css';
+	import './layout.css';
 
-	let { data, children } = $props();
+	let { children }: LayoutProps = $props();
 </script>
 
 <div class="app">
