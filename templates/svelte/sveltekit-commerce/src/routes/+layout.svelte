@@ -1,11 +1,11 @@
 <script>
   import '../app.css';
-  import Header from '$components/Header.svelte';
-  import Footer from '$components/Footer.svelte';
-  import ShoppingCart from '$components/ShoppingCart.svelte';
-  import { getCartItems } from '../store';
+  import Header from '#components/Header.svelte';
+  import Footer from '#components/Footer.svelte';
+  import ShoppingCart from '#components/ShoppingCart.svelte';
+  import { getCartItems } from '#store';
   import { onMount } from 'svelte';
-  import { createCart } from '$utils/shopify';
+  import { createCart } from '#utils/shopify.js';
   /** @type {{children?: import('svelte').Snippet}} */
   let { children } = $props();
 

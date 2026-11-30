@@ -1,5 +1,5 @@
 <script>
-  import Icons from '$components/Icons.svelte';
+  import Icons from '#components/Icons.svelte';
 </script>
 
 <div class="flex h-screen flex-col items-center justify-center">
@@ -13,7 +13,6 @@
     </div>
     <a
       href="/"
-      data-sveltekit-prefetch
       class="w-full bg-white/90 p-3 text-center text-sm font-medium uppercase text-black hover:bg-white/100"
     >
       Return to Home Page

@@ -1,12 +1,12 @@
 <script>
-  import GridTile from '$components/GridTile.svelte';
-  import { page } from '$app/stores';
+  import GridTile from '#components/GridTile.svelte';
+  import { page } from '$app/state';
 
   /** @type {{data: import('./$types').PageData}} */
   let { data } = $props();
   let collection = $derived.by(() => {
     for (const d of data.body.collections) {
-      if (d.node.handle === $page?.params?.collection) {
+      if (d.node.handle === page.params?.collection) {
         return d.node;
       }
     }

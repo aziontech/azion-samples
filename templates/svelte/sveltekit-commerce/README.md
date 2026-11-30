@@ -6,7 +6,7 @@ SvelteKit Commerce is an open-source, customizable ecommerce template built with
 
 ## Deploy Your Own
 
-[![Deploy Button](https://www.azion.com/button.svg)](https://console.azion.com/create/svelte/sveltekit-boilerplate "Deploy with Azion")
+[![Deploy Button](https://www.azion.com/button.svg)](https://console.azion.com/create/azion-community/sveltekit-commerce "Deploy with Azion")
 
 # Configuration
 In order to build this project, you must add the following environment variables in the .env file:

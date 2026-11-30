@@ -1,5 +1,5 @@
 <script>
-  import GridTile from '$components/GridTile.svelte';
+  import GridTile from '#components/GridTile.svelte';
 
   /** @type {{products: any}} */
   let { products } = $props();
@@ -27,7 +27,7 @@
         imageSrc={products[1].node.images.edges[0].node.originalSrc}
       />
     </div>
-    <div class="h-[60vh] w-full bg-svelteOrange lg:h-1/2">
+    <div class="h-[60vh] w-full bg-svelte-orange lg:h-1/2">
       <GridTile
         priority="eager"
         href={`/product/${products[2].node.handle}`}

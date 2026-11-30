@@ -1,10 +1,11 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import Icons from './Icons.svelte';
 
-  let value = $page.url.searchParams.get('q') || '';
+  let value = $state(page.url.searchParams.get('q') || '');
 
+  /** @param {SubmitEvent} e */
   async function submit(e) {
     e.preventDefault();
     let query = new URLSearchParams();
@@ -15,7 +16,7 @@
   }
 </script>
 
-<form on:submit={submit} class="relative flex w-full items-center">
+<form onsubmit={submit} class="relative flex w-full items-center">
   <div class="absolute top-0 right-0 mr-2">
     <Icons strokeColor="#fff" type="search" />
   </div>

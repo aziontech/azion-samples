@@ -1,11 +1,11 @@
 <script>
-  import GridTile from '$components/GridTile.svelte';
-  import { page } from '$app/stores';
+  import GridTile from '#components/GridTile.svelte';
+  import { page } from '$app/state';
 
   
   /** @type {{data: import('./$types').PageData}} */
   let { data } = $props();
-  let search = $derived($page.url.searchParams.get('q'));
+  let search = $derived(page.url.searchParams.get('q'));
 
   let displayedProducts = $derived(search
     ? data.body.allProducts.edges.filter((item) => {

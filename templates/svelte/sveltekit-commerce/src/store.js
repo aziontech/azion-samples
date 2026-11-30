@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import { loadCart } from '$utils/shopify';
+import { loadCart } from '#utils/shopify.js';
 
 export const cartQuantity = writable('');
 export const cart = writable([]);
