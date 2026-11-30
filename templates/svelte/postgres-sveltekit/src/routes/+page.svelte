@@ -1,5 +1,5 @@
 <script>
-  import Table from '../lib/Table.svelte'
+  import Table from '#lib/Table.svelte'
   let { data } = $props()
 </script>
 
