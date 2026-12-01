@@ -8,11 +8,11 @@ You can `useFetch` to universally fetch data from any URL.
 
 ### Code
 
-#### `/pages/index.vue`
+#### `/app/pages/index.vue`
 
 ```vue
 <script setup>
-const { data: posts } = await useFetch('https://api.nuxtjs.dev/posts');
+const { data: posts } = await useFetch('https://jsonplaceholder.typicode.com/posts?_limit=5');
 </script>
 
 <template>
@@ -21,7 +21,7 @@ const { data: posts } = await useFetch('https://api.nuxtjs.dev/posts');
       {{ post.title }}
     </div>
     <div>
-      {{ post.description }}
+      {{ post.body }}
     </div>
   </div>
 </template>
@@ -37,23 +37,23 @@ This behaves identically to useFetch with the `lazy: true` option set, so the as
 
 ### Code
 
-#### `/pages/index.vue`
+#### `/app/pages/index.vue`
 
 ```vue
 <template>
-  <div v-if="pending">Loading ...</div>
+  <div v-if="status === 'pending'">Loading ...</div>
   <div v-else v-for="post in posts" :key="post.id">
     <div>
       {{ post.title }}
     </div>
     <div>
-      {{ post.description }}
+      {{ post.body }}
     </div>
   </div>
 </template>
 
 <script setup>
-const { pending, data: posts } = useLazyFetch('https://api.nuxtjs.dev/posts');
+const { status, data: posts } = useLazyFetch('https://jsonplaceholder.typicode.com/posts?_limit=5');
 watch(posts, (newPosts) => {
   // Because posts starts out null, you won't have access
   // to its contents immediately, but you can watch it.
@@ -81,7 +81,7 @@ export default defineEventHandler(() => {
 });
 ```
 
-#### `/pages/index.vue`
+#### `/app/pages/index.vue`
 
 ```vue
 <script setup>

@@ -3,27 +3,27 @@
 There are three kinds of route middleware in Nuxt:
 
 1. Anonymous route middleware, which are defined directly in the pages where they are used.
-2. Named route middleware, which are placed in the `middleware/` directory and will be automatically loaded via asynchronous import when used on a page.
-3. Global route middleware, which are placed in the `middleware/` directory (with a .global suffix) and will be automatically run on every route change.
+2. Named route middleware, which are placed in the `app/middleware/` directory and will be automatically loaded via asynchronous import when used on a page.
+3. Global route middleware, which are placed in the `app/middleware/` directory (with a .global suffix) and will be automatically run on every route change.
 
 ## Middleware Example
 
 Test out named middleware in the following example! Without entering your user name, you will be blocked from visiting the private page.
 
-#### `/middleware/auth.ts`
+#### `/app/middleware/auth.ts`
 
 ```ts
 export default defineNuxtRouteMiddleware((to, from) => {
   const username = useState('username');
 
   if (!username.value) {
-    process.client && alert('Sorry, you need to fill your username');
+    import.meta.client && alert('Sorry, you need to fill your username');
     return navigateTo('/');
   }
 });
 ```
 
-#### `/pages/private.vue`
+#### `/app/pages/private.vue`
 
 ```vue
 <script setup>
@@ -41,7 +41,7 @@ const username = useState('username');
 </template>
 ```
 
-#### `/pages/indev.vue`
+#### `/app/pages/index.vue`
 
 ```vue
 <script setup>
@@ -53,7 +53,7 @@ const username = useState('username');
     <h1>Home</h1>
     <p>In order to enter the secret page, you need to fill your username:</p>
     <p><input v-model="username" placeholder="Username" /></p>
-    <NuxtLink to="/secret">Secret page</NuxtLink>
+    <NuxtLink to="/private">Secret page</NuxtLink>
   </div>
 </template>
 ```

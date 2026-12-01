@@ -1,13 +1,13 @@
 <template>
   <div class="">
-    <div v-if="pending">Loading ...</div>
+    <div v-if="status === 'pending'">Loading ...</div>
     <div v-else>
       <div v-for="post in posts" :key="post.id" class="mb-4">
         <div class="mb-1 font-bold">
           {{ post.title }}
         </div>
         <div class="text-sm">
-          {{ post.description }}
+          {{ post.body }}
         </div>
       </div>
     </div>
@@ -15,7 +15,7 @@
 </template>
 
 <script setup>
-const { pending, data: posts } = useLazyFetch('https://api.nuxtjs.dev/posts');
+const { status, data: posts } = useLazyFetch('https://jsonplaceholder.typicode.com/posts?_limit=5');
 watch(posts, (newPosts) => {
   console.log(newPosts);
   // Because posts starts out null, you won't have access

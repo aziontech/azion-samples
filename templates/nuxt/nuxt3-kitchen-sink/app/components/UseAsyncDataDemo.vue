@@ -11,5 +11,7 @@
 </template>
 
 <script setup>
-const { data } = await useAsyncData('count', () => $fetch('/api/count'));
+const { data } = useAsyncData('count', () => $fetch('/api/count'), {
+  server: false,
+});
 </script>

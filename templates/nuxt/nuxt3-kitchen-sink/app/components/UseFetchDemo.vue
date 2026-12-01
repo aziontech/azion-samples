@@ -5,12 +5,12 @@
         {{ post.title }}
       </div>
       <div class="text-sm">
-        {{ post.description }}
+        {{ post.body }}
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-const { data: posts } = await useFetch('https://api.nuxtjs.dev/posts');
+const { data: posts } = await useFetch('https://jsonplaceholder.typicode.com/posts?_limit=5');
 </script>

@@ -1,6 +1,26 @@
+<script setup lang="ts">
+import { withoutTrailingSlash } from "ufo";
+
+const route = useRoute();
+const path = withoutTrailingSlash(route.path) || "/";
+
+const { data: page } = await useAsyncData(`content-${path}`, () =>
+  queryCollection("content").path(path).first()
+);
+
+if (!page.value) {
+  throw createError({ statusCode: 404, statusMessage: "Page not found", fatal: true });
+}
+
+useSeoMeta({
+  title: page.value.title,
+  description: page.value.description,
+});
+</script>
+
 <template>
   <main>
-    <ContentDoc />
+    <ContentRenderer v-if="page" :value="page" />
   </main>
 </template>
 

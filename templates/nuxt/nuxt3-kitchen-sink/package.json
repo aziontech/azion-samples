@@ -1,5 +1,6 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -9,9 +10,9 @@
   },
   "devDependencies": {
     "@aziontech/presets": "latest",
-    "@nuxt/content": "^2.13.4",
+    "@nuxt/content": "^3.17.0",
     "@nuxtjs/tailwindcss": "^6.14.0",
-    "nuxt": "^3.21.2"
+    "nuxt": "^4.7.1"
   },
   "dependencies": {
     "@nuxt/image": "^2.0.0"
