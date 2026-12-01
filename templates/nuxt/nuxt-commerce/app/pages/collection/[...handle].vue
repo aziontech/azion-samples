@@ -56,7 +56,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 })
 
-defineOgImageComponent('Nuxt', {
+defineOgImage('Nuxt', {
   title: `${collection.value?.seo.title || collection.value?.title} - Nuxt Commerce`,
   description: collection.value?.seo.description || collection.value?.description,
   theme: '#4ADE80',
