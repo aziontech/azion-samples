@@ -4,7 +4,7 @@ The **Nuxt Content** template contains the configurations for creating a blog or
 
 This repository is an example of the new GitHub repository created during the deployment. For a more detailed step-by-step to deploy this template through Azion's platform, check the [How to deploy the Nuxt Content template](https://www.azion.com/en/documentation/products/guides/nuxt-content/) guide.
 
-This template uses Nuxt `3.0.0`.
+This template uses Nuxt `4` and Nuxt Content `3`. All pages are prerendered at build time and served as static files.
 
 > **Note**: this is a community template. Third-party or external developers created it, and Azion only enables the deployment in the Azion Edge Platform. Azion doesn't provide maintenance or support for the content itself but can assist you with any queries or issues you may encounter while deploying this template or using the platform.
 >

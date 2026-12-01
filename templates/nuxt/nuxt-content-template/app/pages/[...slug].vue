@@ -1,26 +1,27 @@
 <script setup lang="ts">
-const { path } = useRoute();
+import { withoutTrailingSlash } from "ufo";
+
+const route = useRoute();
 const localePath = useLocalePath();
+const path = withoutTrailingSlash(route.path) || "/";
 
-const { data } = await useAsyncData(`content-${path}`, () => {
-  return queryContent(path).findOne();
-});
+const { data } = await useAsyncData(`content-${path}`, () =>
+  queryCollection("content").path(path).first()
+);
 
-const {
-  // Global references
-  globals,
-  navigation,
-  surround,
-  page,
-  // Computed properties from `page` key
-  excerpt,
-  toc,
-  type,
-  layout,
-  // Computed properties from `surround` key
-  next,
-  prev,
-} = useContent();
+// Keep previous/next links within the same language: French pages live under `/fr`.
+const isFrench = path === "/fr" || path.startsWith("/fr/");
+const { data: surround } = await useAsyncData(`surround-${path}`, () =>
+  queryCollectionItemSurroundings("content", path).where(
+    "path",
+    isFrench ? "LIKE" : "NOT LIKE",
+    "/fr%"
+  )
+);
+
+const prev = computed(() => surround.value?.[0]);
+const next = computed(() => surround.value?.[1]);
+const toc = computed(() => data.value?.body?.toc);
 
 useHead({
   title: data.value?.title,
@@ -89,16 +90,13 @@ onBeforeUnmount(() => {
     <article
       class="prose prose-stone dark:prose-invert sm:max-w-[65ch] prose-pre:bg-gray-100 dark:prose-pre:bg-slate-700 dark:prose-pre:text-gray-50 prose-pre:border prose-pre:border-gray-200 dark:prose-pre:border-gray-700 prose-pre:border-solid prose-pre:rounded-lg prose-pre:text-slate-800 prose-headings:text-green-600 dark:prose-hr:border-gray-700 dark:prose-li:marker:text-gray-200 dark:prose-blockquote:border-gray-200 prose-headings:scroll-mt-24 dark:prose-tr:border-gray-500 dark:prose-thead:border-gray-400"
     >
-      <ContentRenderer :value="(data as Record<string, any> | undefined)">
-        <template #empty>
-          <ContentNotFound />
-        </template>
-      </ContentRenderer>
+      <ContentRenderer v-if="data" :value="data" />
+      <ContentNotFound v-else />
       <hr v-if="prev || next" />
       <div class="flex justify-between">
         <NuxtLink
           v-if="prev"
-          :to="localePath(prev._path)"
+          :to="localePath(prev.path)"
           class="block py-1 px-3 border border-solid border-gray-200 dark:border-gray-700 rounded"
         >
           ← {{ prev.title }}
@@ -106,7 +104,7 @@ onBeforeUnmount(() => {
         <div aria-hidden v-else />
         <NuxtLink
           v-if="next"
-          :to="localePath(next._path)"
+          :to="localePath(next.path)"
           class="block py-1 px-3 border border-solid border-gray-200 dark:border-gray-700 rounded"
         >
           {{ next.title }} →
@@ -114,7 +112,7 @@ onBeforeUnmount(() => {
         <div aria-hidden v-else />
       </div>
     </article>
-    <div v-if="toc" class="relative lg:ml-10 lg:block">
+    <div v-if="toc?.links?.length" class="relative lg:ml-10 lg:block">
       <TableOfContent :toc="toc.links" />
     </div>
   </main>

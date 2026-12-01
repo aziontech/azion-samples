@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { NavItem } from "@nuxt/content/dist/runtime/types";
+import type { ContentNavigationItem } from "@nuxt/content";
 
 type Props = {
-  topics: NavItem[] | undefined;
+  topics: ContentNavigationItem[] | undefined;
 };
 
 defineProps<Props>();
 </script>
 
 <template>
-  <div :key="topic._id" v-for="(topic, index) in topics" class="pl-4">
-    <NuxtLink :to="topic._path">
+  <div :key="topic.path" v-for="(topic, index) in topics" class="pl-4">
+    <NuxtLink :to="topic.path">
       <span v-if="topics && index < topics?.length - 1">├</span
       ><span v-else>└</span> <span v-if="topic.children">📁</span
       ><span v-else>📃</span>

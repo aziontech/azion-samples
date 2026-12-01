@@ -8,6 +8,7 @@ const props = withDefaults(
     filename?: string | null;
     highlights?: number[];
     meta?: string | null;
+    class?: string | null;
   }>(),
   {
     code: "",
@@ -15,10 +16,11 @@ const props = withDefaults(
     filename: null,
     highlights: undefined,
     meta: null,
+    class: null,
   }
 );
 
-const { copy, copied, text } = useClipboard();
+const { copy, copied } = useClipboard();
 </script>
 
 <template>
@@ -65,7 +67,7 @@ const { copy, copied, text } = useClipboard();
         </svg>
       </button>
     </div>
-    <slot />
+    <pre :class="props.class"><slot /></pre>
   </div>
 </template>
 

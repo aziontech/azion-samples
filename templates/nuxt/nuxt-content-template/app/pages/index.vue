@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 const localePath = useLocalePath();
 const { data: navigation } = await useAsyncData("navigation", () =>
-  fetchContentNavigation()
+  queryCollectionNavigation("content")
 );
 </script>
 

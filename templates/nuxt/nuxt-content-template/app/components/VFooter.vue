@@ -39,7 +39,7 @@ const date = new Date();
             }}</NuxtLink>
           </li>
           <li>
-            <NuxtLink to="/blog/my-first-blog">{{
+            <NuxtLink to="/blogs/my-first-blog">{{
               $t("footer.sitemap.blogs")
             }}</NuxtLink>
           </li>

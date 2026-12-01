@@ -72,14 +72,14 @@ The recommended properties are listed as follows:
 - `createdAt`: The timestamp of article creation.
 - `updatedAt`: The timestamp of article modification.
 
-However, feel free to add in more custom fields that makes most sense to you.
+However, feel free to add in more custom fields that makes most sense to you. Declare them in the collection `schema` inside `content.config.ts` so they can be queried.
 
 To access the fields, they can be obtained from the `useAsyncData` composables as follow.
 
 ```vue
 <script setup lang="ts">
 const { data } = await useAsyncData(`content-${path}`, () => {
-  return queryContent(path).findOne();
+  return queryCollection("content").path(path).first();
 });
 </script>
 
@@ -92,11 +92,11 @@ The example above demonstrates the access of the custom `title` attribute from t
 
 ## Writing Content
 
-In Nuxt, every `.vue` file inside the `/pages` folder maps directly to the path of the file name from root accordingly. For instance, the `pages/home.vue` maps to `/home` in the application.
+In Nuxt, every `.vue` file inside the `/app/pages` folder maps directly to the path of the file name from root accordingly. For instance, the `pages/home.vue` maps to `/home` in the application.
 
-With Nuxt Content, it is possible to map `.md` file within the `/content` folder directly to root as well. This will require a `[...slug].vue` file to be placed within the `/pages` folder in order to work.
+With Nuxt Content, it is possible to map `.md` file within the `/content` folder directly to root as well. This will require a `[...slug].vue` file to be placed within the `/app/pages` folder in order to work.
 
-If there are conflicting names between the `.md` file and the `.vue` file in both `/content` and `/pages` folder, the `.vue` file in the `/pages` folder will get the precedence and annulling the declaration of the `.md` file.
+If there are conflicting names between the `.md` file and the `.vue` file in both `/content` and `/app/pages` folder, the `.vue` file in the `/app/pages` folder will get the precedence and annulling the declaration of the `.md` file.
 
 For the record, this page (`/guide`) is written in `.md` within the `/content` folder that is then rendered with predefined stylings and layout.
 
@@ -128,7 +128,7 @@ In the ToC, the contents generated will be as follows.
 └─ Heading 4
 ```
 
-To customize this behaviour to include the subheading as well, head over to `/pages/[...slug].vue` and uncomment the codes that will generate the subheading.
+To customize this behaviour to include the subheading as well, head over to `/app/components/TableOfContent.vue` and uncomment the codes that will generate the subheading.
 
 ### Ordering Content
 
@@ -224,7 +224,7 @@ This template opens up a lot of room for customization on top of what's currentl
 
 ### Content
 
-The content of the article was styled using Tailwind's Typography plugin (`@tailwindcss/typography`) that offers a set of pre-defined styles that is enough the make the article sleak and appealing to read through. The style can be customized on the `<article>` tag in `/pages/[...slug].vue` by using the `prose` keyword.
+The content of the article was styled using Tailwind's Typography plugin (`@tailwindcss/typography`) that offers a set of pre-defined styles that is enough the make the article sleak and appealing to read through. The style can be customized on the `<article>` tag in `/app/pages/[...slug].vue` by using the `prose` keyword.
 
 To style an `<h2>` inside the article block, prefix the style with `prose-h2:` in the article block where `prose` is defined in the class.
 
@@ -232,9 +232,9 @@ To style an `<h2>` inside the article block, prefix the style with `prose-h2:` i
 <article class="prose prose-stone prose-h2:text-blue-400" />
 ```
 
-Besides, to modify how the Markdown is translated to Vue components for rendering, create the specific Prose elements within the `/components/content` folder. Nuxt will automatically use those elements to render out the Markdown content instead. The list of available overrides includes `ProseCode`, `ProseH1`, `ProseA` etc. The full list can be inspected in the official [GitHub repo](https://github.com/nuxt/content/tree/main/src/runtime/components/Prose).
+Besides, to modify how the Markdown is translated to Vue components for rendering, create the specific Prose elements within the `/app/components/content` folder. Nuxt will automatically use those elements to render out the Markdown content instead. The list of available overrides includes `ProsePre`, `ProseH1`, `ProseA` etc. The full list can be inspected in the official [GitHub repo](https://github.com/nuxt-modules/mdc/tree/main/src/runtime/components/prose).
 
-For your reference, examples of the overridden Prose element in this template are `ProseCode`, `ProseH2` and `ProseH3` that can be found in the `/components/content` folder.
+For your reference, examples of the overridden Prose element in this template are `ProsePre`, `ProseH2` and `ProseH3` that can be found in the `/app/components/content` folder.
 
 ### Custom Components
 
@@ -331,13 +331,16 @@ The style of the code blocks can be modified to suits your liking by heading ove
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
   content: {
-    documentDriven: true,
-    highlight: {
-      theme: {
-        default: "github-light",
-        dark: "github-dark",
+    build: {
+      markdown: {
+        highlight: {
+          theme: {
+            default: "github-light",
+            dark: "github-dark",
+          },
+          langs: ["cpp", "csharp", "rust", "wenyan"],
+        },
       },
-      preload: ["cpp", "csharp", "rust", "wenyan"],
     },
   },
 });
@@ -345,7 +348,7 @@ export default defineNuxtConfig({
 
 In the `highlight` section, you can choose the theme that will render out the code blocks for both light and dark mode. Nuxt Content uses [Shiki](https://github.com/shikijs/shiki) as their code highlighter and it comes along with a wide array of [popular themes](https://github.com/shikijs/shiki/blob/main/docs/themes.md) ready to be used.
 
-The syntax highlighting support are only available for a limited set of languages by default such as HTML, JavaScript, TypeScript and Vue. To enable highlighting for the language of choice, just add in the [language identifier](https://github.com/shikijs/shiki/blob/main/docs/languages.md) into the `preload` array.
+The syntax highlighting support are only available for a limited set of languages by default such as HTML, JavaScript, TypeScript and Vue. To enable highlighting for the language of choice, just add in the [language identifier](https://github.com/shikijs/shiki/blob/main/docs/languages.md) into the `langs` array.
 
 ### Tailwind in Markdown
 
@@ -367,29 +370,25 @@ Lorem [ipsum]{.text-pink-400} dolor sit amet, adispicing elit.
 
 ## Internationalization
 
-Internationalization is already baked into this template with the help of [Nuxt i18n](https://v8.i18n.nuxtjs.org/). The language switcher component is also provided that allows easy transition between the languages that is available (in this case English and French) seamlessly.
+Internationalization is already baked into this template with the help of [Nuxt i18n](https://i18n.nuxtjs.org/). The language switcher component is also provided that allows easy transition between the languages that is available (in this case English and French) seamlessly.
 
 The url of the non-default locale will be prefixed with it's code whereas the default locale does not require prefixing.
 
 ### Defining Words
 
-To define a word for the intended languages, there is a section in `nuxt.config.ts` named `vueI18n` within the `i18n` object to define them. For instance, to define the world "welcome" for both English and French, create a property called `welcome` within their respective locales object inside `messages` with their corresponding value will do.
+To define a word for the intended languages, they can be defined in the `i18n/i18n.config.ts` file. For instance, to define the world "welcome" for both English and French, create a property called `welcome` within their respective locales object inside `messages` with their corresponding value will do.
 
-```ts [nuxt.config.ts]
-export default defineNuxtConfig({
-  i18n: {
-    vueI18n: {
-      messages: {
-        en: {
-          welcome: "Welcome",
-        },
-        fr: {
-          welcome: "Bienvenue",
-        },
-      },
+```ts [i18n/i18n.config.ts]
+export default defineI18nConfig(() => ({
+  messages: {
+    en: {
+      welcome: "Welcome",
+    },
+    fr: {
+      welcome: "Bienvenue",
     },
   },
-});
+}));
 ```
 
 The newly defined word can be used anywhere within the project inside the `templates` tag by interpolating with the `$t` function that takes in the key of the defined word.
@@ -404,7 +403,7 @@ With this in place, Nuxt is smart enough to render out "Welcome" or "Bienvenue" 
 
 ### Locales File Definition
 
-While the above solution of adding new definition of words in the `nuxt.config.ts` file works, it can pose a real problem when the **vocabulary grows** as the file become cumbersome to maintain.
+While the above solution of adding new definition of words in the `i18n/i18n.config.ts` file works, it can pose a real problem when the **vocabulary grows** as the file become cumbersome to maintain.
 
 Fortunately, there is another preferred way to store the language definitions in their own, separate JSON file. With this approach, not only it achieves the Single Responsibility Principle, it also drastically improve the maintainability of the files.
 
@@ -413,7 +412,6 @@ Here is how it is configured in `nuxt.config.ts`.
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
   i18n: {
-    langDir: "locales",
     locales: [
       {
         code: "en",
@@ -428,7 +426,7 @@ export default defineNuxtConfig({
 });
 ```
 
-The above code tells Nuxt to locate English definition in `en.json` file and French definition in `fr.json` file inside the `locales` folder.
+The above code tells Nuxt to locate English definition in `en.json` file and French definition in `fr.json` file inside the `i18n/locales` folder.
 
 ### I18n in Nuxt Content
 

@@ -1,17 +1,16 @@
+import typography from "@tailwindcss/typography";
+
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
     "./content/**/*.md",
-    "./components/**/*.vue",
-    "./layouts/**/*.vue",
-    "./pages/**/*.vue",
-    "./plugins/**/*.{js,ts}",
+    "./app/**/*.{vue,js,ts}",
     "./nuxt.config.{js,ts}",
-    "./locales/**/*.json",
+    "./i18n/locales/**/*.json",
   ],
   theme: {
     extend: {},
   },
-  plugins: [require("@tailwindcss/typography")],
+  plugins: [typography],
   darkMode: "class",
 };
