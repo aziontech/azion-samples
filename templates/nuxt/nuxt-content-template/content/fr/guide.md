@@ -74,14 +74,14 @@ Les propriétés recommandées sont répertoriées comme suit:
 - `createdAt`: L'horodatage de la création de l'article.
 - `updatedAt`: L'horodatage de la modification de l'article.
 
-Cependant, n'hésitez pas à ajouter d'autres champs personnalisés qui vous conviennent le mieux.
+Cependant, n'hésitez pas à ajouter d'autres champs personnalisés qui vous conviennent le mieux. Déclarez-les dans le `schema` de la collection dans `content.config.ts` pour pouvoir les interroger.
 
 Pour accéder aux champs, ils peuvent être obtenus à partir des composables `useAsyncData` comme suit.
 
 ```vue
 <script setup lang="ts">
 const { data } = await useAsyncData(`content-${path}`, () => {
-  return queryContent(path).findOne();
+  return queryCollection("content").path(path).first();
 });
 </script>
 
@@ -94,11 +94,11 @@ L'exemple ci-dessus illustre l'accès de l'attribut personnalisé `title` à par
 
 ## Writing Content
 
-Dans Nuxt, chaque fichier `.vue` dans le dossier `/pages` correspond directement au chemin du nom de fichier à partir de la racine en conséquence. Par exemple, le `pages/home.vue` correspond à `/home` dans l'application.
+Dans Nuxt, chaque fichier `.vue` dans le dossier `/app/pages` correspond directement au chemin du nom de fichier à partir de la racine en conséquence. Par exemple, le `pages/home.vue` correspond à `/home` dans l'application.
 
-Avec Nuxt Content, il est également possible de mapper le fichier `.md` dans le dossier `/content` directement à la racine. Cela nécessitera qu'un fichier `[...slug].vue` soit placé dans le dossier `/pages` pour fonctionner.
+Avec Nuxt Content, il est également possible de mapper le fichier `.md` dans le dossier `/content` directement à la racine. Cela nécessitera qu'un fichier `[...slug].vue` soit placé dans le dossier `/app/pages` pour fonctionner.
 
-S'il y a des conflits de noms entre le fichier `.md` et le fichier `.vue` dans les dossiers `/content` et `/pages`, le fichier `.vue` dans le dossier `/pages` aura la priorité et annulant la déclaration du fichier `.md`.
+S'il y a des conflits de noms entre le fichier `.md` et le fichier `.vue` dans les dossiers `/content` et `/app/pages`, le fichier `.vue` dans le dossier `/app/pages` aura la priorité et annulant la déclaration du fichier `.md`.
 
 Pour mémoire, cette page (`/guide`) est écrite en `.md` dans le dossier `/content` qui est ensuite rendu avec des styles et une mise en page prédéfinis.
 
@@ -130,7 +130,7 @@ Dans la table des matières, le contenu généré sera le suivant.
 └─ Titre 4
 ```
 
-Pour personnaliser ce comportement afin d'inclure également le sous-titre, rendez-vous sur `/pages/[...slug].vue` et décommentez les codes qui généreront le sous-titre.
+Pour personnaliser ce comportement afin d'inclure également le sous-titre, rendez-vous sur `/app/components/TableOfContent.vue` et décommentez les codes qui généreront le sous-titre.
 
 ### Commander du contenu
 
@@ -226,7 +226,7 @@ Ce modèle ouvre beaucoup de possibilités de personnalisation en plus de ce qui
 
 ### Content
 
-Le contenu de l'article a été stylisé à l'aide du plugin Typography de Tailwind (`@tailwindcss/typography`) qui offre un ensemble de styles prédéfinis suffisants pour rendre l'article élégant et attrayant à lire. Le style peut être personnalisé sur la balise `<article>` dans `/pages/[...slug].vue` en utilisant le mot clé `prose`.
+Le contenu de l'article a été stylisé à l'aide du plugin Typography de Tailwind (`@tailwindcss/typography`) qui offre un ensemble de styles prédéfinis suffisants pour rendre l'article élégant et attrayant à lire. Le style peut être personnalisé sur la balise `<article>` dans `/app/pages/[...slug].vue` en utilisant le mot clé `prose`.
 
 Pour styliser un `<h2>` à l'intérieur du bloc d'article, préfixez le style avec `prose-h2:` dans le bloc d'article où `prose` est défini dans la classe.
 
@@ -234,9 +234,9 @@ Pour styliser un `<h2>` à l'intérieur du bloc d'article, préfixez le style av
 <article class="prose prose-stone prose-h2:text-blue-400" />
 ```
 
-En outre, pour modifier la façon dont le Markdown est traduit en composants Vue pour le rendu, créez les éléments Prose spécifiques dans le dossier `/components/content`. Nuxt utilisera automatiquement ces éléments pour restituer le contenu Markdown à la place. La liste des remplacements disponibles comprend `ProseCode`, `ProseH1`, `ProseA` etc. La liste complète peut être consultée dans le référentiel [GitHub officiel](https://github.com/nuxt/content/tree/main/src/runtime/components/Prose).
+En outre, pour modifier la façon dont le Markdown est traduit en composants Vue pour le rendu, créez les éléments Prose spécifiques dans le dossier `/app/components/content`. Nuxt utilisera automatiquement ces éléments pour restituer le contenu Markdown à la place. La liste des remplacements disponibles comprend `ProsePre`, `ProseH1`, `ProseA` etc. La liste complète peut être consultée dans le référentiel [GitHub officiel](https://github.com/nuxt-modules/mdc/tree/main/src/runtime/components/prose).
 
-Pour votre information, des exemples d'éléments Prose remplacés dans ce modèle sont `ProseCode`, `ProseH2` et `ProseH3` qui se trouvent dans le dossier `/components/content`.
+Pour votre information, des exemples d'éléments Prose remplacés dans ce modèle sont `ProsePre`, `ProseH2` et `ProseH3` qui se trouvent dans le dossier `/app/components/content`.
 
 ### Composants personnalisés
 
@@ -333,13 +333,16 @@ Le style des blocs de code peut être modifié à votre guise en vous rendant da
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
   content: {
-    documentDriven: true,
-    highlight: {
-      theme: {
-        default: "github-light",
-        dark: "github-dark",
+    build: {
+      markdown: {
+        highlight: {
+          theme: {
+            default: "github-light",
+            dark: "github-dark",
+          },
+          langs: ["cpp", "csharp", "rust", "wenyan"],
+        },
       },
-      preload: ["cpp", "csharp", "rust", "wenyan"],
     },
   },
 });
@@ -347,7 +350,7 @@ export default defineNuxtConfig({
 
 Dans la section `highlight`, vous pouvez choisir le thème qui affichera les blocs de code pour les modes clair et sombre. Le contenu Nuxt utilise [Shiki](https://github.com/shikijs/shiki) comme surligneur de code et il est accompagné d'un large éventail de [thèmes populaires](https://github.com/shikijs/shiki/blob/main/docs/themes.md) prêt à être utilisé.
 
-La prise en charge de la coloration syntaxique n'est disponible que pour un ensemble limité de langages par défaut tels que HTML, JavaScript, TypeScript et Vue. Pour activer la mise en surbrillance de la langue de votre choix, ajoutez simplement l'[identifiant de langue](https://github.com/shikijs/shiki/blob/main/docs/languages.md) dans le tableau "preload".
+La prise en charge de la coloration syntaxique n'est disponible que pour un ensemble limité de langages par défaut tels que HTML, JavaScript, TypeScript et Vue. Pour activer la mise en surbrillance de la langue de votre choix, ajoutez simplement l'[identifiant de langue](https://github.com/shikijs/shiki/blob/main/docs/languages.md) dans le tableau `langs`.
 
 ### Tailwind dans Markdown
 
@@ -369,29 +372,25 @@ Lorem [ipsum]{.text-pink-400} dolor sit amet, adispicing elit.
 
 ## Internationalisation
 
-L'internationalisation est déjà intégrée à ce modèle à l'aide de [Nuxt i18n](https://v8.i18n.nuxtjs.org/). Le composant de changement de langue est également fourni pour permettre une transition facile entre les langues disponibles (dans ce cas, l'anglais et le français) de manière transparente.
+L'internationalisation est déjà intégrée à ce modèle à l'aide de [Nuxt i18n](https://i18n.nuxtjs.org/). Le composant de changement de langue est également fourni pour permettre une transition facile entre les langues disponibles (dans ce cas, l'anglais et le français) de manière transparente.
 
 L'URL de la locale non par défaut sera préfixée avec son code alors que la locale par défaut ne nécessite pas de préfixe.
 
 ### Définition des mots
 
-Pour définir un mot pour les langues prévues, il existe une section dans `nuxt.config.ts` nommée `vueI18n` dans l'objet `i18n` pour les définir. Par exemple, pour définir le monde "welcome" pour l'anglais et le français, créez une propriété appelée `welcome` dans leurs objets régionaux respectifs à l'intérieur de `messages` avec leur valeur correspondante.
+Pour définir un mot pour les langues prévues, ils peuvent être définis dans le fichier `i18n/i18n.config.ts`. Par exemple, pour définir le monde "welcome" pour l'anglais et le français, créez une propriété appelée `welcome` dans leurs objets régionaux respectifs à l'intérieur de `messages` avec leur valeur correspondante.
 
-```ts [nuxt.config.ts]
-export default defineNuxtConfig({
-  i18n: {
-    vueI18n: {
-      messages: {
-        en: {
-          welcome: "Welcome",
-        },
-        fr: {
-          welcome: "Bienvenue",
-        },
-      },
+```ts [i18n/i18n.config.ts]
+export default defineI18nConfig(() => ({
+  messages: {
+    en: {
+      welcome: "Welcome",
+    },
+    fr: {
+      welcome: "Bienvenue",
     },
   },
-});
+}));
 ```
 
 Le mot nouvellement défini peut être utilisé n'importe où dans le projet à l'intérieur de la balise `templates` en interpolant avec la fonction `$t` qui prend la clé du mot défini.
@@ -406,7 +405,7 @@ Avec cela en place, Nuxt est assez intelligent pour restituer correctement "Bien
 
 ### Définition du fichier de paramètres régionaux
 
-Bien que la solution ci-dessus consistant à ajouter une nouvelle définition de mots dans le fichier `nuxt.config.ts` fonctionne, elle peut poser un réel problème lorsque le **vocabulaire s'agrandit** à mesure que le fichier devient lourd à maintenir.
+Bien que la solution ci-dessus consistant à ajouter une nouvelle définition de mots dans le fichier `i18n/i18n.config.ts` fonctionne, elle peut poser un réel problème lorsque le **vocabulaire s'agrandit** à mesure que le fichier devient lourd à maintenir.
 
 Heureusement, il existe un autre moyen préféré de stocker les définitions de langage dans leur propre fichier JSON séparé. Avec cette approche, non seulement il atteint le principe de responsabilité unique, mais il améliore également considérablement la maintenabilité des fichiers.
 
@@ -415,7 +414,6 @@ Voici comment il est configuré dans `nuxt.config.ts`.
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
   i18n: {
-    langDir: "locales",
     locales: [
       {
         code: "en",
@@ -430,7 +428,7 @@ export default defineNuxtConfig({
 });
 ```
 
-Le code ci-dessus indique à Nuxt de localiser la définition anglaise dans le fichier "en.json" et la définition française dans le fichier "fr.json" dans le dossier "locales".
+Le code ci-dessus indique à Nuxt de localiser la définition anglaise dans le fichier "en.json" et la définition française dans le fichier "fr.json" dans le dossier `i18n/locales`.
 
 ### I18n dans le contenu Nuxt
 

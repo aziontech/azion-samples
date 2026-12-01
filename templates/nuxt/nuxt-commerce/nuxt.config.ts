@@ -1,71 +1,85 @@
-import { createRequire } from "module";
-const require = createRequire(import.meta.url);
+import { createRequire } from 'module'
+
+const require = createRequire(import.meta.url)
 
 export default defineNuxtConfig({
   modules: [
-    "@nuxt/scripts",
-    "@nuxt/ui",
-    "@nuxt/eslint",
+    '@nuxt/scripts',
+    '@nuxt/ui',
+    '@nuxt/eslint',
     [
-      "@nuxt/image",
+      '@nuxt/image',
       {
-        domains: ["cdn.shopify.com"],
+        domains: ['cdn.shopify.com'],
       },
     ],
-    "@nuxtjs/sitemap",
-    "@nuxtjs/robots",
-    "nuxt-og-image",
-    "nuxt-lazy-hydrate",
+    '@nuxtjs/sitemap',
+    '@nuxtjs/robots',
+    'nuxt-og-image',
+    'nuxt-lazy-hydrate',
   ],
 
   devtools: { enabled: true },
 
   app: {
     head: {
-      htmlAttrs: { lang: "en" },
+      htmlAttrs: { lang: 'en' },
       link: [
-        { rel: "icon", href: "/logo.svg", type: "image/svg+xml" },
-        { rel: "preconnect", href: "https://graphql.myshopify.com" },
+        { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
+        { rel: 'preconnect', href: 'https://graphql.myshopify.com' },
       ],
     },
   },
 
-  css: ["~/assets/css/main.css"],
+  css: ['~/assets/css/main.css'],
 
   site: {
-    url: "https://www.nuxt-commerce.dev",
+    url: 'https://www.nuxt-commerce.dev',
   },
 
   colorMode: {
-    preference: "dark",
+    preference: 'dark',
   },
 
   runtimeConfig: {
     public: {
-      siteUrl: "https://www.nuxt-commerce.dev",
+      siteUrl: 'https://www.nuxt-commerce.dev',
     },
   },
 
   routeRules: {
-    "/**": {
-      isr: process.env.NODE_ENV === "development" ? false : 60,
+    '/**': {
+      isr: process.env.NODE_ENV === 'development' ? false : 60,
     },
-  },
-
-  future: {
-    compatibilityVersion: 4,
   },
 
   experimental: {
     viewTransition: true,
   },
 
-  compatibilityDate: "2024-11-11",
+  compatibilityDate: '2025-07-15',
+  nitro: {
+    preset: require.resolve('@aziontech/presets/nuxt/ssr'),
+  },
+
+  hooks: {
+    // The Azion preset loads `.wasm` imports itself (copies them to storage and
+    // fetches them via `file:///`). nuxt-og-image turns on Nitro's unwasm plugin,
+    // which then re-processes the Azion stub as if it were a WASM binary and
+    // breaks it. Let the Azion preset be the only WASM handler in builds.
+    'nitro:init'(nitro) {
+      nitro.hooks.hook('rollup:before', (nitro, rollupConfig) => {
+        if (!nitro.options.dev && Array.isArray(rollupConfig.plugins)) {
+          rollupConfig.plugins = rollupConfig.plugins.filter(plugin => !(plugin && typeof plugin === 'object' && 'name' in plugin && plugin.name === 'unwasm'))
+        }
+      })
+    },
+  },
 
   eslint: {
     config: {
       stylistic: {
-        quotes: "single",
+        quotes: 'single',
       },
     },
   },
@@ -78,18 +92,22 @@ export default defineNuxtConfig({
       sizeLimitKb: 256,
     },
   },
-
-  sitemap: {
-    sources: ["/api/__sitemap__/urls"],
-  },
-  nitro: {
-    preset: require.resolve("@aziontech/presets/nuxt/ssr"),
-  },
   ogImage: {
     compatibility: {
+      // The Azion preset is not known by nuxt-og-image, so declare an edge-compatible runtime explicitly.
       runtime: {
-        resvg: "wasm",
+        browser: false,
+        resvg: 'wasm',
+        satori: 'node',
+        takumi: false,
+        sharp: false,
+        emoji: 'fetch',
+        fetch: 'web',
       },
     },
   },
-});
+
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+  },
+})

@@ -5,7 +5,7 @@ The **ButterCMS + Nuxt Starter Project** template creates a fully-functional [Nu
 This repository is an example of the new GitHub repository created during the deployment. For a more detailed step-by-step to deploy this template through Azion's platform, check the [How to deploy a web application based on ButterCMS using templates
 ](https://www.azion.com/en/documentation/products/guides/butter-templates-collection/) guide.
 
-This template uses Nuxt version `3.2.3`.
+This template uses Nuxt version `4`.
 
 ---
 

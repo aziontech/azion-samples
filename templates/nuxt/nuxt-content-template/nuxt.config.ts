@@ -1,9 +1,21 @@
-// https://v3.nuxtjs.org/api/configuration/nuxt.config
+// https://nuxt.com/docs/api/configuration/nuxt-config
+import { createRequire } from "module";
+
+const require = createRequire(import.meta.url);
+
 export default defineNuxtConfig({
+  modules: [
+    "@nuxt/content",
+    "@nuxtjs/tailwindcss",
+    "@nuxtjs/color-mode",
+    "@nuxtjs/i18n",
+    "@nuxt/image",
+    "@nuxtjs/sitemap",
+    "@nuxtjs/robots",
+  ],
+
   app: {
     head: {
-      charset: "utf-8",
-      viewport: "width=device-width, initial-scale=1.0",
       title: "Nuxt Content Template",
       meta: [
         {
@@ -27,68 +39,92 @@ export default defineNuxtConfig({
       },
     },
   },
-  modules: [
-    "@nuxt/content",
-    "@nuxtjs/tailwindcss",
-    "@nuxtjs/color-mode",
-    "@nuxtjs/i18n",
-    "@nuxt/image",
-    "@nuxtjs/sitemap",
-    "@nuxtjs/robots",
-  ],
+
+  site: {
+    url: process.env.NUXT_PUBLIC_SITE_URL || "https://example.com",
+    name: "Nuxt Content Template",
+  },
+
   tailwindcss: {
     configPath: "./tailwind.config.js",
-    cssPath: "./assets/css/styles.scss",
+    cssPath: "~/assets/css/styles.scss",
     viewer: false,
   },
+
   content: {
-    documentDriven: true,
-    highlight: {
-      theme: {
-        default: "github-light",
-        dark: "github-dark",
+    build: {
+      markdown: {
+        highlight: {
+          theme: {
+            default: "github-light",
+            dark: "github-dark",
+          },
+          langs: [
+            "cpp",
+            "csharp",
+            "rust",
+            "wenyan",
+            "yaml",
+            "latex",
+            "json",
+            "ts",
+            "vue",
+            "html",
+            "bash",
+          ],
+        },
+        remarkPlugins: {
+          "remark-math": {},
+        },
+        rehypePlugins: {
+          "rehype-mathjax": {},
+        },
       },
-      preload: ["cpp", "csharp", "rust", "wenyan", "yaml", "latex"],
     },
-    markdown: {
-      remarkPlugins: ["remark-math"],
-      rehypePlugins: ["rehype-mathjax"],
+    experimental: {
+      // Use Node's built-in SQLite at build time (no native addon to compile).
+      sqliteConnector: "native",
     },
   },
+
+  mdc: {
+    components: {
+      // Render MathJax output as-is instead of resolving it as a Vue component.
+      customElements: ["mjx-container", "mjx-assistive-mml"],
+    },
+  },
+
   colorMode: { classSuffix: "" },
+
   i18n: {
-    restructureDir: false,
     locales: [
       {
         code: "en",
-        files: ["en.json"],
+        file: "en.json",
       },
       {
         code: "fr",
-        files: ["fr.json"],
+        file: "fr.json",
       },
     ],
-    langDir: "locales",
-    lazy: true,
     defaultLocale: "en",
     strategy: "no_prefix",
     compilation: {
       strictMessage: false,
     },
   },
-  runtimeConfig: {
-    public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || "https://example.com",
-      siteName: "Nuxt Content Template",
-      siteDescription:
-        "A Nuxt3 template built specifically for documentations and blogs.",
-      language: "en",
-    },
-  },
+
+  compatibilityDate: "2025-07-15",
+
+  // Nuxt Content v3 needs a SQLite database to answer queries on the server,
+  // which is not available on the Azion runtime. The site is therefore fully
+  // prerendered: every page is generated at build time and client-side
+  // navigation queries a WASM SQLite copy of the content in the browser.
   nitro: {
-    preset: require.resolve("@aziontech/presets/nuxt/ssr"),
-    rollupConfig: {
-      external: ["jsdom"],
+    preset: require.resolve("@aziontech/presets/nuxt/ssg"),
+    prerender: {
+      routes: ["/"],
+      crawlLinks: true,
     },
   },
 });

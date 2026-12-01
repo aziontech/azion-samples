@@ -1,7 +1,8 @@
 import { defineNuxtConfig } from "nuxt/config";
 
-// https://v3.nuxtjs.org/docs/directory-structure/nuxt.config
+// https://nuxt.com/docs/api/nuxt-config
 export default defineNuxtConfig({
+  compatibilityDate: "2025-07-15",
   runtimeConfig: {
     public: {
       API_KEY: process.env.NUXT_ENV_BUTTER_API_TOKEN,
@@ -16,7 +17,7 @@ export default defineNuxtConfig({
   ],
   vite: {
     optimizeDeps: {
-      exclude: ["plugins/ButterCMS.ts"],
+      exclude: ["app/plugins/ButterCMS.ts"],
     },
   },
 });
