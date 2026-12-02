@@ -28,6 +28,7 @@
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/robots": "^5.7.1",
     "@nuxtjs/sitemap": "^7.6.2",
+    "@resvg/resvg-js": "^2.6.2",
     "@resvg/resvg-wasm": "^2.6.2",
     "eslint": "^10.16.0",
     "lint-staged": "^15.2.10",
