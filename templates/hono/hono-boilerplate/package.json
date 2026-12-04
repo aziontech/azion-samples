@@ -2,7 +2,7 @@
   "name": "hono-boilerplate",
   "version": "1.0.0",
   "description": "hono boilerplate",
-  "main": "src/index.ts",
+  "main": "index.ts",
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
