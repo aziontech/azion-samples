@@ -1,6 +1,6 @@
 import { DynamicStructuredTool } from '@langchain/core/tools';
 import { OpenAIEmbeddings } from '@langchain/openai';
-import { useQuery, type AzionEnvironment } from 'azion/sql';
+import { useQuery, type AzionEnvironment } from '@aziontech/sql';
 import { z } from 'zod';
 
 // Read Edge SQL token from environment (.env), not hardcoded
