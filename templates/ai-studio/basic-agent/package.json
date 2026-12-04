@@ -2,7 +2,7 @@
   "name": "azion-react-agent",
   "version": "1.0.0",
   "description": "",
-  "main": "src/main.ts",
+  "main": "index.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -10,6 +10,7 @@
   "author": "aziontech",
   "license": "ISC",
   "dependencies": {
+    "@aziontech/sql": "^1.0.1",
     "@clerk/backend": "^1.24.2",
     "@langchain/community": "0.3.42",
     "@langchain/core": "0.3.80",
@@ -18,7 +19,9 @@
     "@langchain/openai": "0.5.10",
     "@segment/analytics-node": "^2.3.0",
     "hono": "^4.11.7",
-    "langchain": "^0.3.6"
+    "langchain": "^0.3.6",
+    "uuid": "^14.0.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "dotenv": "^16.4.6",

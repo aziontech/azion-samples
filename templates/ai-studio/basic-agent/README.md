@@ -136,7 +136,7 @@ curl -X POST 'http://localhost:3333/ai/chat' \
 ```
 
 ## Project structure
-- **src/main.ts**: Hono app and routes (`/ai/chat`).
+- **index.ts**: Hono app and routes (`/ai/chat`).
 - **src/handlers/aiChatHandler.ts**: Validates input, resolves/loads agent, builds graph, streams or returns JSON.
 - **src/services/ai/agentOnlyGraph.ts**: Builds a minimal LangGraph agent using `ChatOpenAI` (uses `OPENAI_API_KEY`). Optional RAG tools binding.
 - **src/services/graphService.ts**: Streaming/invoke helpers and OpenAI-style response shaping.
@@ -146,5 +146,5 @@ curl -X POST 'http://localhost:3333/ai/chat' \
 - **src/middlewares/authMiddleware.ts**: Authentication stub.
 
 ## Notes
-- The template uses `azion.config.ts` with entrypoint `src/main.ts` and exports a single Edge Function.
+- The template uses `azion.config.ts` with entrypoint `index.ts` and exports a single Edge Function.
 - Adjust auth and agent catalog for your use case.

@@ -2,7 +2,7 @@
   "name": "azion-react-agent",
   "version": "1.0.0",
   "description": "",
-  "main": "src/main.ts",
+  "main": "index.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "upload-docs": "tsx migrations/uploadDocs.ts",
