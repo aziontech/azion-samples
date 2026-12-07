@@ -17,7 +17,7 @@ RUN corepack enable \
     && pnpm build
 
 # Nginx Server — nginx:1.25.5-alpine3.19-slim, pinned by digest
-FROM nginx@sha256:f9ea18bfa4fad859e1ed38259d711da7ccad2c3516e875cec3351a57c859f571
+FROM nginx@sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
 WORKDIR /usr/share/nginx/html/
 COPY --from=builder /app/docs/.vuepress/dist/ ./
 RUN echo "<script>window.location.href = '/vuepress-solid-template/'</script>" > /usr/share/nginx/html/index.html
