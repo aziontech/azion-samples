@@ -1,0 +1,7 @@
+{
+  "name": "Astro SSR Starter",
+  "message": "A minimal Astro project with on-demand rendering (SSR) on Azion Functions",
+  "preset": "astro",
+  "mode": "compute",
+  "path": "/astro-ssr-starter"
+}

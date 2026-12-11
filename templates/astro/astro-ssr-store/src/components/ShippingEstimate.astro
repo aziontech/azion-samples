@@ -1,0 +1,25 @@
+---
+// A server island on the product page. It reads where the request comes from, which Azion adds to every request,
+// so each visitor gets their own estimate inside a page that is cached for all of them.
+const { metadata } = Astro.locals.azion;
+
+const place = [metadata.geoip_city, metadata.geoip_country_name].filter(Boolean).join(', ');
+const domestic = metadata.geoip_country_code === 'US';
+const days = place ? (domestic ? '2 to 3' : '6 to 9') : '3 to 9';
+---
+
+<p class="shipping">
+  <strong>Ships in {days} business days</strong>
+  <span class="muted">{place ? `to ${place}` : 'Your location is not available in the local runtime'}</span>
+</p>
+
+<style>
+  .shipping {
+    display: grid;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    font-size: 0.9rem;
+  }
+</style>

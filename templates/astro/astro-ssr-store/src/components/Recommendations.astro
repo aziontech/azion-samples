@@ -1,0 +1,36 @@
+---
+import { listProducts } from '../lib/catalog';
+import ProductCard from './ProductCard.astro';
+
+// This component waits for the catalog on its own. Astro streams the page: the browser receives everything above
+// this section first, and the section when its data is ready.
+interface Props {
+  /** The product being viewed, left out of the list. */
+  exclude: string;
+  category: string;
+}
+
+const { exclude, category } = Astro.props;
+
+const others = (await listProducts()).filter((product) => product.slug !== exclude);
+// The same category first, then the rest of the catalog
+const picks = [
+  ...others.filter((product) => product.category === category),
+  ...others.filter((product) => product.category !== category),
+].slice(0, 3);
+---
+
+<section>
+  <h2>You may also like</h2>
+  <div class="grid">
+    {picks.map((product) => <ProductCard product={product} />)}
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
+  }
+</style>
