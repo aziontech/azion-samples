@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import azion from '@aziontech/astro';
+import azion from '@aziontech/presets/astro';
 
 // https://astro.build/config
 export default defineConfig({

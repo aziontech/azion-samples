@@ -1,4 +1,4 @@
-type AzionLocals = import('@aziontech/astro').AzionLocals;
+type AzionLocals = import('@aziontech/presets/astro').AzionLocals;
 
 declare namespace App {
   interface Locals extends AzionLocals {}

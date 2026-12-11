@@ -1,6 +1,6 @@
 # Astro SSR Starter
 
-The **Astro SSR Starter** template is a minimal Astro project that renders pages on demand (SSR) in an Azion Function, with the [`@aziontech/astro`](https://github.com/aziontech/lib/tree/main/packages/astro) adapter.
+The **Astro SSR Starter** template is a minimal Astro project that renders pages on demand (SSR) in an Azion Function, with the [Azion adapter for Astro](https://github.com/aziontech/lib/blob/main/packages/presets/docs/astro-adapter.md), from `@aziontech/presets`.
 
 It has one page of each kind, so you can see how they are deployed:
 

@@ -1,6 +1,6 @@
 # Astro SSR Store
 
-The **Astro SSR Store** template is a storefront rendered on demand (SSR) in an Azion Function, with the [`@aziontech/astro`](https://github.com/aziontech/lib/tree/main/packages/astro) adapter.
+The **Astro SSR Store** template is a storefront rendered on demand (SSR) in an Azion Function, with the [Azion adapter for Astro](https://github.com/aziontech/lib/blob/main/packages/presets/docs/astro-adapter.md), from `@aziontech/presets`.
 
 It is a demo of the server features of Astro working together on Azion:
 

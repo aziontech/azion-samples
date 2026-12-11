@@ -1,6 +1,6 @@
 # Astro SSR Hacker News
 
-The **Astro SSR Hacker News** template is a Hacker News client rendered on demand (SSR) in an Azion Function, with the [`@aziontech/astro`](https://github.com/aziontech/lib/tree/main/packages/astro) adapter.
+The **Astro SSR Hacker News** template is a Hacker News client rendered on demand (SSR) in an Azion Function, with the [Azion adapter for Astro](https://github.com/aziontech/lib/blob/main/packages/presets/docs/astro-adapter.md), from `@aziontech/presets`.
 
 It is the [Hacker News example](https://github.com/withastro/astro/tree/main/examples/hackernews) of the Astro repository, with two changes: the adapter is the Azion one, and the pages go through Astro's route cache.
 

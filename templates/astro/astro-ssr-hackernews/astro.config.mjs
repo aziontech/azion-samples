@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import azion, { objectStorageCache } from '@aziontech/astro';
+import azion, { objectStorageCache } from '@aziontech/presets/astro';
 
 // https://astro.build/config
 export default defineConfig({
