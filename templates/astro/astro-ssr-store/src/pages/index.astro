@@ -1,0 +1,31 @@
+---
+import ProductCard from '../components/ProductCard.astro';
+import RenderStamp from '../components/RenderStamp.astro';
+import Layout from '../layouts/Layout.astro';
+import { listProducts, PRICE_WINDOW_SECONDS } from '../lib/catalog';
+
+// The cache rule of this page is in `routeRules`, in astro.config.mjs:
+// fresh for 60 seconds, then served stale for up to 5 minutes while a new copy is rendered.
+const products = await listProducts();
+---
+
+<Layout title="Catalog">
+  <h1>Catalog</h1>
+  <p class="muted">
+    Prices change at the source every {PRICE_WINDOW_SECONDS} seconds. This page is cached, so it shows the prices it
+    was rendered with.
+  </p>
+  <div class="grid">
+    {products.map((product) => <ProductCard product={product} />)}
+  </div>
+  <RenderStamp rule="Cached for 60 s, then stale-while-revalidate for 5 min. Tags: products, catalog." />
+</Layout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+</style>

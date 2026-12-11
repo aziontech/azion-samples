@@ -1,0 +1,98 @@
+---
+import { actions } from 'astro:actions';
+import ProductArt from '../../components/ProductArt.astro';
+import Recommendations from '../../components/Recommendations.astro';
+import RenderStamp from '../../components/RenderStamp.astro';
+import ShippingEstimate from '../../components/ShippingEstimate.astro';
+import Layout from '../../layouts/Layout.astro';
+import { MAX_QUANTITY } from '../../lib/cart';
+import { formatPrice, getProduct } from '../../lib/catalog';
+
+const product = Astro.params.slug ? await getProduct(Astro.params.slug) : undefined;
+// Astro answers with the 404 page of the project
+if (!product) return new Response(null, { status: 404 });
+
+// The cache rule of this page, set by the page itself. The tags name what the page shows:
+// `product:<slug>` is invalidated when this product changes, `products` when any of them does.
+Astro.cache.set({
+  maxAge: 60,
+  swr: 600,
+  tags: ['products', `product:${product.slug}`],
+});
+
+const quantities = Array.from({ length: Math.min(MAX_QUANTITY, Math.max(product.stock, 1)) }, (_, index) => index + 1);
+---
+
+<Layout title={product.name} description={product.description}>
+  <article>
+    <ProductArt hue={product.hue} label={product.name} />
+    <div class="details">
+      <span class="muted">{product.category}</span>
+      <h1>{product.name}</h1>
+      <p>{product.description}</p>
+      <p class="price">{formatPrice(product.price)}</p>
+      <p class="muted">{product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</p>
+
+      <!-- Posts to the `cart.add` action and lands on the cart page. Works without JavaScript. -->
+      <form method="POST" action={`/cart${actions.cart.add.queryString}`}>
+        <input type="hidden" name="slug" value={product.slug} />
+        <label>
+          <span class="muted">Quantity</span>
+          <select name="quantity">
+            {quantities.map((quantity) => <option value={quantity}>{quantity}</option>)}
+          </select>
+        </label>
+        <button class="button" disabled={product.stock === 0}>Add to cart</button>
+      </form>
+
+      <!-- Rendered per visitor, after the cached page arrives -->
+      <ShippingEstimate server:defer>
+        <p slot="fallback" class="muted">Estimating shipping…</p>
+      </ShippingEstimate>
+    </div>
+  </article>
+
+  <Recommendations exclude={product.slug} category={product.category} />
+
+  <RenderStamp
+    rule={`Cached for 60 s, then stale-while-revalidate for 10 min. Tags: products, product:${product.slug}.`}
+  />
+</Layout>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .details {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .details p {
+    margin: 0;
+  }
+
+  .price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+    margin: 0.75rem 0;
+  }
+
+  label {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.85rem;
+  }
+</style>

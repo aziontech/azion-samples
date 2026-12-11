@@ -1,0 +1,32 @@
+---
+import { countItems, readCart } from '../lib/cart';
+
+// A server island: the layout renders it with `server:defer`, so it is fetched on its own after the page loads.
+// The page around it has nothing personal in it and can be cached for everyone, while this number is per visitor.
+const items = countItems(await readCart(Astro.session));
+---
+
+<a class="cart" href="/cart">
+  Cart
+  {items > 0 && <span class="count" aria-label={`${items} items`}>{items}</span>}
+</a>
+
+<style>
+  .cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .count {
+    min-width: 1.5rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+</style>

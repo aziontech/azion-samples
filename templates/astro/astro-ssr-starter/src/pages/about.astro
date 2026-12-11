@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Built once, during `astro build`, and served from Object Storage.
+export const prerender = true;
+
+const builtAt = new Date().toISOString();
+---
+
+<Layout title="Prerendered">
+  <h1>Prerendered at build time</h1>
+  <p>
+    This page sets <code>export const prerender = true</code>. It was generated when the project was built, and the
+    time below does not change until the next deploy.
+  </p>
+  <dl>
+    <dt>Built at</dt>
+    <dd>{builtAt}</dd>
+  </dl>
+</Layout>

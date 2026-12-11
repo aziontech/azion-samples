@@ -1,0 +1,81 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const links = [
+  { href: '/', text: 'On demand' },
+  { href: '/about', text: 'Prerendered' },
+  { href: '/api/hello?name=Azion', text: 'API' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} · Astro SSR on Azion</title>
+  </head>
+  <body>
+    <header>
+      <strong>Astro SSR on Azion</strong>
+      <nav>
+        {links.map(({ href, text }) => <a href={href}>{text}</a>)}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <style is:global>
+      :root {
+        color-scheme: light dark;
+        --accent: #f3652b;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+      }
+      nav {
+        display: flex;
+        gap: 1.25rem;
+      }
+      a {
+        color: var(--accent);
+      }
+      main {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.25rem 1.5rem;
+      }
+      dt {
+        opacity: 0.7;
+      }
+      dd {
+        margin: 0;
+        font-family: ui-monospace, monospace;
+        overflow-wrap: anywhere;
+      }
+      code {
+        font-family: ui-monospace, monospace;
+      }
+    </style>
+  </body>
+</html>
