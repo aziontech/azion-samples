@@ -1,0 +1,7 @@
+{
+  "name": "Astro SSR Hacker News",
+  "message": "A Hacker News client rendered on demand (SSR) with Astro, with route caching and stale-while-revalidate",
+  "preset": "astro",
+  "mode": "compute",
+  "path": "/astro-ssr-hackernews"
+}

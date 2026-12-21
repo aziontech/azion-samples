@@ -1,0 +1,52 @@
+---
+// The artwork of a product: a drawing made from its hue, so the template needs no image files.
+interface Props {
+  hue: number;
+  label: string;
+}
+
+const { hue, label } = Astro.props;
+---
+
+<svg viewBox="0 0 320 240" role="img" aria-label={label} style={`--hue: ${hue}`}>
+  <rect width="320" height="240" rx="16" class="back"></rect>
+  <circle cx="232" cy="84" r="58" class="sun"></circle>
+  <rect x="56" y="96" width="132" height="104" rx="20" class="front"></rect>
+  <rect x="88" y="64" width="68" height="48" rx="24" class="handle"></rect>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .back {
+    fill: hsl(var(--hue) 70% 92%);
+  }
+
+  .sun {
+    fill: hsl(var(--hue) 80% 78%);
+  }
+
+  .front {
+    fill: hsl(var(--hue) 62% 46%);
+  }
+
+  .handle {
+    fill: none;
+    stroke: hsl(var(--hue) 62% 36%);
+    stroke-width: 12;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .back {
+      fill: hsl(var(--hue) 35% 20%);
+    }
+
+    .sun {
+      fill: hsl(var(--hue) 50% 34%);
+    }
+  }
+</style>

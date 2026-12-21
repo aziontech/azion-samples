@@ -1,0 +1,94 @@
+---
+import { actions } from 'astro:actions';
+import Layout from '../../layouts/Layout.astro';
+import { formatPrice, listProducts, PRICE_WINDOW_SECONDS } from '../../lib/catalog';
+
+// The middleware lets only a signed-in admin get here.
+const signedOut = Astro.getActionResult(actions.admin.signOut);
+if (signedOut && !signedOut.error) return Astro.redirect('/');
+
+const revalidated = Astro.getActionResult(actions.admin.revalidate);
+const products = await listProducts();
+---
+
+<Layout title="Admin">
+  <h1>Revalidation</h1>
+  <p class="muted">
+    The store pages are cached, and the source publishes new prices every {PRICE_WINDOW_SECONDS} seconds. Revalidating
+    drops the cached copies, so the next visitor gets a page rendered with the prices below.
+  </p>
+
+  {revalidated?.error && <p class="notice error">{revalidated.error.message}</p>}
+  {
+    revalidated?.data && (
+      <p class="notice">
+        Invalidated the tags <code>{revalidated.data.tags.join(', ')}</code> at {revalidated.data.at}.
+      </p>
+    )
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th class="numeric">Price at the source now</th>
+        <th class="numeric">Stock</th>
+        <th>Cached page</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        products.map((product) => (
+          <tr>
+            <td>
+              <a href={`/products/${product.slug}`}>{product.name}</a>
+            </td>
+            <td class="numeric">{formatPrice(product.price)}</td>
+            <td class="numeric">{product.stock}</td>
+            <td>
+              <form method="POST" action={actions.admin.revalidate.queryString}>
+                <input type="hidden" name="target" value={product.slug} />
+                <button class="button secondary">Revalidate</button>
+              </form>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <div class="actions">
+    <form method="POST" action={actions.admin.revalidate.queryString}>
+      <input type="hidden" name="target" value="all" />
+      <button class="button">Revalidate every page</button>
+    </form>
+    <form method="POST" action={actions.admin.signOut.queryString}>
+      <button class="button secondary">Sign out</button>
+    </form>
+  </div>
+
+  <h2>From another system</h2>
+  <p class="muted">
+    A CMS or a pricing service can do the same with a request to <code>POST /api/revalidate</code>:
+  </p>
+  <pre><code>{`curl -X POST ${Astro.url.origin}/api/revalidate \\
+  -H "Authorization: Bearer $ADMIN_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"tags": ["product:steel-bottle", "catalog"]}'`}</code></pre>
+</Layout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+
+  pre {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    overflow-x: auto;
+  }
+</style>

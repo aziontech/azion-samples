@@ -1,0 +1,42 @@
+---
+import { formatPrice, type LiveProduct } from '../lib/catalog';
+import ProductArt from './ProductArt.astro';
+
+interface Props {
+  product: LiveProduct;
+}
+
+const { product } = Astro.props;
+---
+
+<a class="card" href={`/products/${product.slug}`}>
+  <ProductArt hue={product.hue} label={product.name} />
+  <span class="category muted">{product.category}</span>
+  <strong>{product.name}</strong>
+  <span class="price">{formatPrice(product.price)}</span>
+</a>
+
+<style>
+  .card {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  .category {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .price {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

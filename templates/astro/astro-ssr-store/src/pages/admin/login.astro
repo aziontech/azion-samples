@@ -1,0 +1,42 @@
+---
+import { actions } from 'astro:actions';
+import Layout from '../../layouts/Layout.astro';
+
+const result = Astro.getActionResult(actions.admin.signIn);
+if (result && !result.error) return Astro.redirect('/admin');
+if (await Astro.session?.get('admin')) return Astro.redirect('/admin');
+---
+
+<Layout title="Admin sign-in">
+  <h1>Admin sign-in</h1>
+  <p class="muted">
+    The token is the <code>ADMIN_TOKEN</code> environment variable. Until you set it, the token is
+    <code>azion-demo</code>.
+  </p>
+
+  {result?.error && <p class="notice error">{result.error.message}</p>}
+
+  <form method="POST" action={actions.admin.signIn.queryString}>
+    <label>
+      <span class="muted">Admin token</span>
+      <input type="password" name="token" required autocomplete="current-password" />
+    </label>
+    <button class="button">Sign in</button>
+  </form>
+</Layout>
+
+<style>
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import shelf from '../assets/shelf.png';
+import Layout from '../layouts/Layout.astro';
+
+// Built once, during `astro build`, and served from Object Storage. The image is resized and converted
+// to WebP in the build too: Sharp runs there, not in the function.
+export const prerender = true;
+---
+
+<Layout title="About">
+  <h1>About this store</h1>
+  <p>
+    Edge Goods is a demo. It shows how the parts of an Astro site rendered on demand fit together on Azion.
+  </p>
+  <Image src={shelf} alt="Rows of colorful products on a shelf" width={960} class="hero" />
+
+  <h2>What to try</h2>
+  <ol>
+    <li>
+      Open a product and reload it. The <em>Rendered at</em> box keeps its time: the page comes from the route cache.
+    </li>
+    <li>Add the product to the cart. The cart is in a session on the server, and its page is never cached.</li>
+    <li>
+      Look at the cart count in the header of a cached page. It is a server island, fetched for you after the page.
+    </li>
+    <li>
+      Sign in to <a href="/admin">the admin</a> and revalidate the product. Its next view is rendered again, with the
+      price of that moment.
+    </li>
+  </ol>
+
+  <h2>Where each part is</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Part</th>
+        <th>File</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cache rules by route</td>
+        <td><code>astro.config.mjs</code>, <code>routeRules</code></td>
+      </tr>
+      <tr>
+        <td>Cache rule and tags set by a page</td>
+        <td><code>src/pages/products/[slug].astro</code></td>
+      </tr>
+      <tr>
+        <td>Revalidation from the admin</td>
+        <td><code>src/actions/index.ts</code>, <code>admin.revalidate</code></td>
+      </tr>
+      <tr>
+        <td>Revalidation from another system</td>
+        <td><code>src/pages/api/revalidate.ts</code></td>
+      </tr>
+      <tr>
+        <td>Cart in a session</td>
+        <td><code>src/actions/index.ts</code>, <code>src/pages/cart.astro</code></td>
+      </tr>
+      <tr>
+        <td>Server islands</td>
+        <td><code>src/components/CartBadge.astro</code>, <code>ShippingEstimate.astro</code></td>
+      </tr>
+      <tr>
+        <td>Streaming</td>
+        <td><code>src/components/Recommendations.astro</code></td>
+      </tr>
+      <tr>
+        <td>Protected area</td>
+        <td><code>src/middleware.ts</code></td>
+      </tr>
+    </tbody>
+  </table>
+</Layout>
+
+<style>
+  .hero {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    margin-top: 1rem;
+  }
+
+  li {
+    margin: 0.4rem 0;
+  }
+</style>

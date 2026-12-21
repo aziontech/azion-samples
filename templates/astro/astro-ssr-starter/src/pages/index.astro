@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// This page has no `prerender`, so it is rendered for every request.
+// `Astro.locals.azion` is the Azion runtime of the request: environment, execution context and request metadata.
+const { metadata } = Astro.locals.azion;
+
+const place = [metadata.geoip_city, metadata.geoip_region_name, metadata.geoip_country_name].filter(Boolean).join(', ');
+const renderedAt = new Date().toISOString();
+---
+
+<Layout title="On demand">
+  <h1>Rendered on demand</h1>
+  <p>
+    This page was rendered by an Azion Function for this request. Reload it and the time changes.
+  </p>
+  <dl>
+    <dt>Rendered at</dt>
+    <dd>{renderedAt}</dd>
+    <dt>Your address</dt>
+    <dd>{Astro.clientAddress}</dd>
+    <dt>Your location</dt>
+    <dd>{place || 'not available in the local runtime'}</dd>
+    <dt>Protocol</dt>
+    <dd>{metadata.server_protocol ?? 'not available in the local runtime'}</dd>
+    <dt>User agent</dt>
+    <dd>{Astro.request.headers.get('user-agent')}</dd>
+  </dl>
+  <p>
+    Edit <code>src/pages/index.astro</code> to change this page.
+  </p>
+</Layout>

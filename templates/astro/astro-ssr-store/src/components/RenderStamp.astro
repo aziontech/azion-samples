@@ -1,0 +1,47 @@
+---
+// Shows when this HTML was rendered, and counts how old it is in the browser.
+// On a page served from the route cache, the age keeps growing between reloads.
+interface Props {
+  /** What the cache rule of the page says, in words. */
+  rule: string;
+}
+
+const { rule } = Astro.props;
+const renderedAt = Date.now();
+---
+
+<aside class="stamp" data-rendered-at={renderedAt}>
+  <span>
+    Rendered at <time datetime={new Date(renderedAt).toISOString()}>{new Date(renderedAt).toISOString().slice(11, 19)} UTC</time>
+    <span data-age></span>
+  </span>
+  <span class="muted">{rule}</span>
+</aside>
+
+<script>
+  for (const stamp of document.querySelectorAll<HTMLElement>('.stamp')) {
+    const renderedAt = Number(stamp.dataset.renderedAt);
+    const age = stamp.querySelector('[data-age]');
+    const update = () => {
+      const seconds = Math.max(0, Math.round((Date.now() - renderedAt) / 1000));
+      if (age) age.textContent = `· ${seconds} s ago`;
+    };
+    update();
+    setInterval(update, 1000);
+  }
+</script>
+
+<style>
+  .stamp {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    justify-content: space-between;
+    margin: 2rem 0 0;
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 0.75rem;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

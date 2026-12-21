@@ -1,0 +1,7 @@
+{
+  "name": "Astro SSR Store",
+  "message": "A storefront rendered on demand (SSR) with Astro: route caching with on-demand revalidation, sessions, actions and server islands",
+  "preset": "astro",
+  "mode": "compute",
+  "path": "/astro-ssr-store"
+}

@@ -1,0 +1,104 @@
+---
+import { actions } from 'astro:actions';
+import Layout from '../layouts/Layout.astro';
+import { countItems, MAX_QUANTITY, readCart } from '../lib/cart';
+import { formatPrice, listProducts } from '../lib/catalog';
+
+// This page has no cache rule: it is rendered for every request, with the cart of the visitor and the prices
+// of this moment. The product pages may show an older price, because they are cached.
+const added = Astro.getActionResult(actions.cart.add);
+const updated = Astro.getActionResult(actions.cart.update);
+const cleared = Astro.getActionResult(actions.cart.clear);
+const error = added?.error ?? updated?.error ?? cleared?.error;
+
+const cart = await readCart(Astro.session);
+const catalog = await listProducts();
+const lines = catalog
+  .filter((product) => cart[product.slug])
+  .map((product) => ({ product, quantity: cart[product.slug], total: product.price * cart[product.slug] }));
+const total = lines.reduce((sum, line) => sum + line.total, 0);
+const quantities = Array.from({ length: MAX_QUANTITY + 1 }, (_, index) => index);
+---
+
+<Layout title="Cart">
+  <h1>Cart</h1>
+
+  {error && <p class="notice error">{error.message}</p>}
+  {added?.data && <p class="notice">Added to your cart. You have {added.data.items} items.</p>}
+
+  {
+    lines.length === 0 ? (
+      <p>
+        Your cart is empty. <a href="/">Browse the catalog</a>.
+      </p>
+    ) : (
+      <>
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th class="numeric">Price</th>
+              <th class="numeric">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lines.map(({ product, quantity, total }) => (
+              <tr>
+                <td>
+                  <a href={`/products/${product.slug}`}>{product.name}</a>
+                </td>
+                <td>
+                  <form method="POST" action={actions.cart.update.queryString}>
+                    <input type="hidden" name="slug" value={product.slug} />
+                    <select name="quantity" aria-label={`Quantity of ${product.name}`}>
+                      {quantities.map((option) => (
+                        <option value={option} selected={option === quantity}>
+                          {option === 0 ? 'Remove' : option}
+                        </option>
+                      ))}
+                    </select>
+                    <button class="button secondary">Update</button>
+                  </form>
+                </td>
+                <td class="numeric">{formatPrice(product.price)}</td>
+                <td class="numeric">{formatPrice(total)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">
+                <strong>
+                  Total for {countItems(cart)} items
+                </strong>
+              </td>
+              <td class="numeric">
+                <strong>{formatPrice(total)}</strong>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <form class="clear" method="POST" action={actions.cart.clear.queryString}>
+          <button class="button secondary">Empty the cart</button>
+        </form>
+      </>
+    )
+  }
+
+  <p class="muted">
+    The cart is kept in <code>Astro.session</code>, on the server. The browser only holds the session cookies.
+  </p>
+</Layout>
+
+<style>
+  td form {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .clear {
+    margin: 1.25rem 0;
+  }
+</style>
