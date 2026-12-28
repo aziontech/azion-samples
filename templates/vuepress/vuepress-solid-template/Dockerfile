@@ -1,7 +1,7 @@
 ARG NPM_REGISTER=https://registry.npmjs.org
 
 # Builder — node:22.2.0-bookworm, pinned by digest
-FROM node@sha256:a723b54c35a76e947095a20a67d39585bb09c862e6b1adeb8a9f518f95e34fb0 AS builder
+FROM node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS builder
 WORKDIR /app
 ARG NPM_REGISTER
 COPY . ./
